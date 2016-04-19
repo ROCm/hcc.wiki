@@ -66,16 +66,18 @@ make install
 
 Here's an example to build (compile + link) in 1-step:
 
-To use C++ AMP mode:
-```
-# Assume HCC is installed and added to PATH
-clang++ `clamp-config --cxxflags --ldflags` foo.cpp -o foo.out
-```
-
 To use HC mode:
 ```
 # Assume HCC is installed and added to PATH
+# Notice the the hcc-config command is between two backticks 
 hcc `hcc-config --cxxflags --ldflags` foo.cpp -o foo.out
+```
+
+To use C++ AMP mode:
+```
+# Assume HCC is installed and added to PATH
+# Notice the the clamp-config command is between two backticks 
+clang++ `clamp-config --cxxflags --ldflags` foo.cpp -o foo.out
 ```
 
 ****
