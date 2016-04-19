@@ -21,22 +21,45 @@ HCC supports OpenMP 3.1 on CPU. The support for OpenMP 4.x accelerator offloadin
 
 ## Platform Requirements ##
 
-Accelerated applications could be run on Radeon discrete GPUs from the Fiji family (AMD R9 Nano, R9 Fury, R9 Fury X, FirePro S9300 x2) paired with an Intel Haswell CPU or newer. 
+Accelerated applications could be run on Radeon discrete GPUs from the Fiji family (AMD R9 Nano, R9 Fury, R9 Fury X, FirePro S9300 x2) paired with an Intel Haswell CPU or newer.  HCC would work with AMD HSA APUs (Kaveri, Carrizo); however, they are not our main support platform and some of the more advanced compute capabilities may not be available on the APUs.   
 
-## Install HCC ##
+HCC currently only works on Linux and with the open source ROCK kernel driver and the ROCR runtime (see Installation for details).  It will not work with the closed source AMD graphics driver.
 
-### Download HCC ###
-coming soon
+## Installation ##
 
-### Install dependencies ###
+Before continuing with the installation, please make sure any previously installed hcc compiler has been removed from on your system.
 
-You can install all prerequisites with the command below:
+### Ubuntu ###
+
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.
+
+### Install from Source ###
+
+HCC depends on the ROCR runtime and its development file and the installation instructions could be found [here](https://github.com/RadeonOpenCompute/ROCm).  You will have to install the ROCK kernel driver in order to run the GPU code compiled by the HCC compiler.
+
+To install other software dependencies, run the following apt-get command to install the packages from the Ubuntu repository:
 ```
 sudo apt-get install cmake git subversion g++ libstdc++-4.8-dev libdwarf-dev libelf-dev libtinfo-dev libc6-dev-i386 gcc-multilib llvm llvm-dev llvm-runtime libc++1 libc++-dev libc++abi1 libc++abi-dev re2c libncurses5-dev
 ```
 
-### Install HCC ###
-coming soon
+#### Build HCC with the Native GCN ISA Backend ####
+
+The build instruction could be found [here](https://github.com/RadeonOpenCompute/HCC-Native-GCN-ISA/wiki)
+
+#### Build HCC with the Legacy HSAIL Backend ####
+
+To build HCC with the hsail backend:
+
+```
+git clone https://github.com/RadeonOpenCompute/hcc.git
+mkdir hcc/build
+cd hcc/build
+cmake ..
+make -j world;make -j
+make test 
+make install
+```
+
 
 
 ## How to use HCC ##
@@ -66,4 +89,3 @@ hcc `hcc-config --cxxflags --ldflags` foo.cpp -o foo.out
 ## More information ##
 
 Please visit [Developer Information](Developer Information) for more detailed information.
-
