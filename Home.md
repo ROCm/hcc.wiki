@@ -45,7 +45,13 @@ Before continuing with the installation, please make sure any previously install
 
 Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
 
-We currently distribute two hcc packages (hcc_lc and hcc_hsail).  The hcc_lc package provides an HCC compiler that makes use of the native GCN ISA backend but only the Fiji family GPUs are supported.  This is the recommended compiler package for Fiji GPUs.  The hcc_hsail package contains an HCC compiler with the legacy HSAIL backend.  This is the recommended package for HSA APUs.
+We currently distribute two hcc packages (hcc_lc and hcc_hsail).  
+
+1. The **hcc_lc** package provides an HCC compiler that makes use of the native GCN ISA backend but only the Fiji family GPUs are supported.  This is the recommended compiler package for Fiji GPUs.  By default, this compiler is installed to `/opt/rocm/hcc-lc`.  
+
+2. The **hcc_hsail** package contains an HCC compiler with the legacy HSAIL backend.  This is the recommended package for HSA APUs.  By default, this compiler is installed to `/opt/rocm/hcc-hsail`.
+
+It is possible to install both compilers on the same system.  A `/opt/rocm/hcc` symlink is created during the compiler package installation and it links to hcc_lc by default.  It is recommended to update this symlink if a user decides to switch to another HCC with a different backend.
 
 ### Install from Source ###
 
@@ -76,21 +82,22 @@ make install
 
 ## How to use HCC ##
 
-Here's an example to build (compile + link) in 1-step:
+Here's a [simple saxpy example](https://gist.github.com/scchan/540d410456e3e2682dbf018d3c179008) written with the hc API.
 
-To use HC mode:
+To compile and link in a single step:
 ```
 # Assume HCC is installed and added to PATH
 # Notice the the hcc-config command is between two backticks 
-hcc `hcc-config --cxxflags --ldflags` foo.cpp -o foo.out
+hcc `hcc-config --cxxflags --ldflags` saxpy.cpp -o saxpy
 ```
-
-To use C++ AMP mode:
+To build with separate compile and link steps:
 ```
 # Assume HCC is installed and added to PATH
-# Notice the the clamp-config command is between two backticks 
-clang++ `clamp-config --cxxflags --ldflags` foo.cpp -o foo.out
+# Notice the the hcc-config command is between two backticks 
+hcc `hcc-config --cxxflags` saxpy.cpp -c -o saxpy.cpp.o
+hcc `hcc-config --ldflags` saxpy.cpp.o -o saxpy
 ```
+
 
 ****
 
@@ -99,7 +106,3 @@ clang++ `clamp-config --cxxflags --ldflags` foo.cpp -o foo.out
 [API reference of HCC](http://scchan.github.io/hcc)
 
 ****
-
-## More information ##
-
-Please visit [Developer Information](Developer Information) for more detailed information.
