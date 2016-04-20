@@ -43,7 +43,9 @@ Before continuing with the installation, please make sure any previously install
 
 ### Ubuntu ###
 
-Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  We currently distribute two hcc packages (hcc_lc and hcc_hsail).  The hcc_lc package provides an HCC compiler that makes use of the native GCN ISA backend but only the Fiji family GPUs are supported.  This is the recommended compiler package for Fiji GPUs.  The hcc_hsail package contains an HCC compiler with the legacy HSAIL backend.  This is the recommended package for HSA APUs.
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
+
+We currently distribute two hcc packages (hcc_lc and hcc_hsail).  The hcc_lc package provides an HCC compiler that makes use of the native GCN ISA backend but only the Fiji family GPUs are supported.  This is the recommended compiler package for Fiji GPUs.  The hcc_hsail package contains an HCC compiler with the legacy HSAIL backend.  This is the recommended package for HSA APUs.
 
 ### Install from Source ###
 
