@@ -25,13 +25,25 @@ Accelerated applications could be run on Radeon discrete GPUs from the Fiji fami
 
 HCC currently only works on Linux and with the open source ROCK kernel driver and the ROCR runtime (see Installation for details).  It will not work with the closed source AMD graphics driver.
 
+## Compiler Backends ##
+
+A compiler backend is responsible for compiling intermediate representation of your program into a lower level, target dependent instruction set.  Currently, HCC supports two backends:
+
+1. ***Native GCN ISA Backend***
+
+This backend compiles GPU kernels into native GCN ISA, which could be directly execute on the GPU hardware.  It's being actively developed by the Radeon Technology Group in LLVM ToT.  This is the recommended compiler backend for the Fiji family GPUs.  
+
+2. ***HSAIL Backend***
+
+This backend compiles GPU kernels into HSAIL defined by the [HSA Foundation](http://www.hsafoundation.com).  HSAIL is a virtual machine instruction set and it gets jitted into machine specific instruction during the execution time of a program.  This backend is currently in maintenance mode and therefore, newer or future hcc features may not work with this compiler backend. 
+
 ## Installation ##
 
 Before continuing with the installation, please make sure any previously installed hcc compiler has been removed from on your system.
 
 ### Ubuntu ###
 
-Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  We currently distribute two hcc packages (hcc_lc and hcc_hsail).  The hcc_lc package provides an HCC compiler that makes use of the native GCN ISA backend but only the Fiji family GPUs are supported.  This is the recommended compiler package for Fiji GPUs.  The hcc_hsail package contains an HCC compiler with the legacy HSAIL backend.  This is the recommended package for HSA APUs.
 
 ### Install from Source ###
 
@@ -59,8 +71,6 @@ make -j world;make -j
 make test 
 make install
 ```
-
-
 
 ## How to use HCC ##
 
