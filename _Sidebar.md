@@ -1,0 +1,1 @@
+[Accelerator Modes](https://github.com/RadeonOpenCompute/hcc/wiki#accelerator-modes-supported)
