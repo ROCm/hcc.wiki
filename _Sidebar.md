@@ -10,6 +10,6 @@
 
     * [Install From Source](https://github.com/RadeonOpenCompute/hcc/wiki#install-from-source)
 
-* [How to use HCC](https://github.com/RadeonOpenCompute/hcc/wiki#install-from-source)
+* [How to use HCC](https://github.com/RadeonOpenCompute/hcc/wiki#how-to-use-hcc)
 
 * [API Documentation](https://github.com/RadeonOpenCompute/hcc/wiki#api-documentation)
