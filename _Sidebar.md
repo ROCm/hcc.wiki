@@ -8,6 +8,8 @@
 
     * [Ubuntu](https://github.com/RadeonOpenCompute/hcc/wiki#ubuntu)
 
+    * [Fedora](https://github.com/RadeonOpenCompute/hcc/wiki#fedora)
+
     * [Install From Source](https://github.com/RadeonOpenCompute/hcc/wiki#install-from-source)
 
 * [How to use HCC](https://github.com/RadeonOpenCompute/hcc/wiki#how-to-use-hcc)

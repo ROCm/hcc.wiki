@@ -53,32 +53,30 @@ We currently distribute two hcc packages (hcc_lc and hcc_hsail).
 
 It is possible to install both compilers on the same system.  A `/opt/rocm/hcc` symlink is created during the compiler package installation and it links to hcc_lc by default.  It is recommended to update this symlink if a user decides to switch to another HCC with a different backend.
 
+### Fedora ###
+
+HCC compiler has only been tested on Fedora 23.  The same instructions would probably work on other versions of Fedora.
+
+HCC has a dependency on libc++; however, the current libc++ package from Fedora has an unmet dependency on libc++abi, which is unavailable in Fedora.  Users will have to install libc++ and libc++abi from source.
+
+It is recommended to instead the release 36 of libc++ and libc++abi and here are the instructions:
+
+```
+git clone --branch release_36 https://github.com/llvm-mirror/llvm.git llvm
+git clone --branch release_36 https://github.com/llvm-mirror/libcxx.git llvm/projects/libcxx
+git clone --branch release_36 https://github.com/llvm-mirror/libcxxabi.git llvm/projects/libcxxabi
+mkdir -p llvm/build
+cd llvm/build
+cmake -DCMAKE_BUILD_TYPE=Release ..
+make
+cd projects/libcxx; make install
+cd ../libcxxabi; make install
+```
+After installing libc++ and libc++abi, then follow the instructions from [ROCm](https://github.com/RadeonOpenCompute/ROCm) to install the rpm packages.
+
 ### Install from Source ###
 
-HCC depends on the ROCR runtime and its development file and the installation instructions could be found [here](https://github.com/RadeonOpenCompute/ROCm).  You will have to install the ROCK kernel driver in order to run the GPU code compiled by the HCC compiler.
-
-To install other software dependencies, run the following apt-get command to install the packages from the Ubuntu repository:
-```
-sudo apt-get install cmake git subversion g++ libstdc++-4.8-dev libdwarf-dev libelf-dev libtinfo-dev libc6-dev-i386 gcc-multilib llvm llvm-dev llvm-runtime libc++1 libc++-dev libc++abi1 libc++abi-dev re2c libncurses5-dev
-```
-
-#### Build HCC with the Native GCN ISA Backend ####
-
 The build instruction could be found [here](https://github.com/RadeonOpenCompute/HCC-Native-GCN-ISA/wiki)
-
-#### Build HCC with the Legacy HSAIL Backend ####
-
-To build HCC with the hsail backend:
-
-```
-git clone https://github.com/RadeonOpenCompute/hcc.git
-mkdir hcc/build
-cd hcc/build
-cmake ..
-make -j world;make -j
-make test 
-make install
-```
 
 ## How to use HCC ##
 
