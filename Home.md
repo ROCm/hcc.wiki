@@ -33,7 +33,7 @@ A compiler backend is responsible for compiling intermediate representation of y
 
 This backend compiles GPU kernels into native GCN ISA, which could be directly execute on the GPU hardware.  It's being actively developed by the Radeon Technology Group in LLVM ToT.  This is the recommended compiler backend for the Fiji family GPUs.  
 
-2. ***HSAIL Backend (Deprecated) ***
+2. ***HSAIL Backend (Deprecated)***
 
 This backend compiles GPU kernels into HSAIL defined by the [HSA Foundation](http://www.hsafoundation.com).  HSAIL is a virtual machine instruction set and it gets jitted into machine specific instruction during the execution time of a program.  Support for this backend has been deprecated.  Newer or future hcc features may not work with this compiler backend. 
 
@@ -59,7 +59,7 @@ HCC compiler has only been tested on Fedora 23.  The same instructions would pro
 
 HCC has a dependency on libc++; however, the current libc++ package from Fedora has an unmet dependency on libc++abi, which is unavailable in Fedora.  Users will have to install libc++ and libc++abi from source.
 
-It is recommended to instead the release 36 of libc++ and libc++abi and here are the instructions:
+It is recommended to install the `release_36` release of libc++ and libc++abi and here are the instructions:
 
 ```
 git clone --branch release_36 https://github.com/llvm-mirror/llvm.git llvm
@@ -72,6 +72,11 @@ make
 cd projects/libcxx; make install
 cd ../libcxxabi; make install
 ```
+Add the libc++ and libc++abi installation path to the library search paths 
+
+(i.e. `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib` ) 
+
+
 After installing libc++ and libc++abi, then follow the instructions from [ROCm](https://github.com/RadeonOpenCompute/ROCm) to install the rpm packages.
 
 ### Install from Source ###
