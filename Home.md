@@ -79,6 +79,12 @@ Add the libc++ and libc++abi installation path to the library search paths
 
 After installing libc++ and libc++abi, then follow the instructions from [ROCm](https://github.com/RadeonOpenCompute/ROCm) to install the rpm packages.
 
+
+### CentOS 7/RHEL 7.1 ###
+
+Support on CentOS and RHEL is currently experimental and developers using these distros will have to compile the HCC compiler from source (see next section).
+
+
 ### Install from Source ###
 
 The build instruction could be found [here](https://github.com/RadeonOpenCompute/HCC-Native-GCN-ISA/wiki)
