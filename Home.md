@@ -21,7 +21,7 @@ HCC supports OpenMP 3.1 on CPU. The support for OpenMP 4.x accelerator offloadin
 
 ## Platform Requirements ##
 
-Accelerated applications could be run on Radeon discrete GPUs from the Fiji family (AMD R9 Nano, R9 Fury, R9 Fury X, FirePro S9300 x2) paired with an Intel Haswell CPU or newer.  HCC would work with AMD HSA APUs (Kaveri, Carrizo); however, they are not our main support platform and some of the more advanced compute capabilities may not be available on the APUs.   
+Accelerated applications could be run on Radeon discrete GPUs from the Fiji family (AMD R9 Nano, R9 Fury, R9 Fury X, FirePro S9300 x2, Polaris 10, Polaris 11) paired with an Intel Haswell CPU or newer.  HCC would work with AMD HSA APUs (Kaveri, Carrizo); however, they are not our main support platform and some of the more advanced compute capabilities may not be available on the APUs.   
 
 HCC currently only works on Linux and with the open source ROCK kernel driver and the ROCR runtime (see Installation for details).  It will not work with the closed source AMD graphics driver.
 
@@ -116,7 +116,7 @@ The `--amdgpu-target=<GCN ISA Version>` option specifies the version of GCN ISA 
 | --- | --- | --- |
 | AMD:AMDGPU:7:0:1 | Hawaii | FirePro W8100, FirePro W9100 |
 | AMD:AMDGPU:8:0:1 | Carrizo | FX-8800P | 
-| ***AMD:AMDGPU:8:0:3 (Default)*** | Fiji | R9 Fury, R9 Fury X, R9 Nano |
+| ***AMD:AMDGPU:8:0:3 (Default)*** | Fiji | R9 Fury, R9 Fury X, R9 Nano, Polaris 10, Polaris 11 |
 
 
 ****
