@@ -114,9 +114,9 @@ The `--amdgpu-target=<GCN ISA Version>` option specifies the version of GCN ISA 
 
 | GCN ISA Version | GPU/APU Family | Examples of Radeon GPU |
 | --- | --- | --- |
-| AMD:AMDGPU:7:0:1 | Hawaii | FirePro W8100, FirePro W9100 |
-| AMD:AMDGPU:8:0:1 | Carrizo | FX-8800P | 
-| ***AMD:AMDGPU:8:0:3 (Default)*** | Fiji | R9 Fury, R9 Fury X, R9 Nano, Polaris 10, Polaris 11 |
+| AMD:AMDGPU:7:0:1 | GFX7 | FirePro W8100, FirePro W9100, Radeon R9 290, Radeon R9 390 |
+| AMD:AMDGPU:8:0:1 | Carrizo APU | FX-8800P | 
+| ***AMD:AMDGPU:8:0:3 (Default)*** | GFX8 | R9 Fury, R9 Fury X, R9 Nano, FirePro S9300 x2, Radeon RX 480, Radeon RX 470, Radeon RX 460 |
 
 
 ****
