@@ -4,20 +4,20 @@ HCC supports heterogeneous offload to AMD APUs and discrete GPUs via HSA enabled
 
 ## Accelerator Modes Supported ##
 
-### HC (Heterogeneous Compute) C++ API ###
+### [HC (Heterogeneous Compute) C++ API](https://scchan.github.io/hcc) ###
 Inspired by C++ AMP and C++14, this is the default C++ compute API for the HCC compiler.  HC has some important differences from C++ AMP including removing the “restrict” keyword, supporting additional data types in kernels, providing more control over synchronization and data movement, and providing pointer-based memory allocation.  It is designed to expose cutting edge compute capabilities on Boltzmann and HSA devices to developers while offering the productivity and usability of C++.
 
-### HIP ###
+### [HIP](https://gpuopen-professionalcompute-tools.github.io/HIP/) ###
 HIP provides a set of tools and API for converting CUDA applications into a portable C++ API.  An application using the HIP API could be compiled by hcc to target AMD GPUs.  Please refer to [HIP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP)'s repository for more information.
 
-### C++ AMP ###
+### [C++ AMP](http://download.microsoft.com/download/2/2/9/22972859-15C2-4D96-97AE-93344241D56C/CppAMPOpenSpecificationV12.pdf) ###
 Microsoft C++ AMP is a C++ accelerator API with support for GPU offload. This mode is compatible with Version 1.2 of the C++ AMP specification.
 
-### C++ Parallel STL ###
+### [C++ Parallel STL](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n3960.pdf) ###
 HCC provides an initial implementation of the parallel algorithms described in the ISO C++ Extensions for Parallelism, which enables parallel acceleration for certain STL algorithms.
 
 ### OpenMP ###
-HCC supports OpenMP 3.1 on CPU. The support for OpenMP 4.x accelerator offloading is currently in development.
+HCC supports [OpenMP 3.1](http://www.openmp.org/wp-content/uploads/OpenMP3.1.pdf) on CPU. The support for [OpenMP 4.x](http://www.openmp.org/wp-content/uploads/openmp-4.5.pdf) accelerator offloading is currently in development.
 
 ## Platform Requirements ##
 
@@ -123,6 +123,6 @@ The `--amdgpu-target=<GCN ISA Version>` option specifies the version of GCN ISA 
 
 ## API documentation ##
 
-[API reference of HCC](http://scchan.github.io/hcc)
+[API reference of HCC](https://scchan.github.io/hcc)
 
 ****
