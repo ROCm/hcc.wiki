@@ -10,7 +10,7 @@
 
     * [Fedora](https://github.com/RadeonOpenCompute/hcc/wiki#fedora)
 
-    * [Install From Source](https://github.com/RadeonOpenCompute/hcc/wiki#install-from-source)
+    * [Building HCC From Source](https://github.com/RadeonOpenCompute/hcc/wiki#building-hcc-from-source)
 
 * [How to use HCC](https://github.com/RadeonOpenCompute/hcc/wiki#how-to-use-hcc)
 
