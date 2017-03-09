@@ -27,67 +27,72 @@ HCC currently only works on Linux and with the open source ROCK kernel driver an
 
 ## Compiler Backends ##
 
-A compiler backend is responsible for compiling intermediate representation of your program into a lower level, target dependent instruction set.  Currently, HCC supports two backends:
-
-1. ***Native GCN ISA Backend***
-
-This backend compiles GPU kernels into native GCN ISA, which could be directly execute on the GPU hardware.  It's being actively developed by the Radeon Technology Group in LLVM ToT.  This is the recommended compiler backend for the Fiji family GPUs.  
-
-2. ***HSAIL Backend (Deprecated)***
-
-This backend compiles GPU kernels into HSAIL defined by the [HSA Foundation](http://www.hsafoundation.com).  HSAIL is a virtual machine instruction set and it gets jitted into machine specific instruction during the execution time of a program.  Support for this backend has been deprecated.  Newer or future hcc features may not work with this compiler backend. 
+This backend compiles GPU kernels into native GCN ISA, which could be directly execute on the GPU hardware.  It's being actively developed by the Radeon Technology Group in LLVM. 
 
 ## Installation ##
 
-Before continuing with the installation, please make sure any previously installed hcc compiler has been removed from on your system.
+#### Prerequisites ####
+
+Before continuing with the installation, please make sure any previously installed hcc compiler has been removed from on your system.  
+Install [ROCm](https://github.com/RadeonOpenCompute/ROCm) and make sure it works correctly.
 
 ### Ubuntu ###
 
+#### Ubuntu 14.04 ####
+
 Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
 
-We currently distribute two hcc packages (hcc_lc and hcc_hsail).  
+#### Ubuntu 16.04 ####
 
-1. The **hcc_lc** package provides an HCC compiler that makes use of the native GCN ISA backend that supports GPUs that are in the Hawaii familty and the Fiji family.  This is the recommended compiler package for Fiji GPUs.  By default, this compiler is installed to `/opt/rocm/hcc-lc`.  
-
-2. The **hcc_hsail** package contains an HCC compiler with the legacy HSAIL backend.  This compiler is being deprecated and it should be used only for debugging.  By default, this compiler is installed to `/opt/rocm/hcc-hsail`.
-
-It is possible to install both compilers on the same system.  A `/opt/rocm/hcc` symlink is created during the compiler package installation and it links to hcc_lc by default.  It is recommended to update this symlink if a user decides to switch to another HCC with a different backend.
+Ubuntu 16.04 is also supported but currently it has to be built from [source](#building-hcc-from-source).
 
 ### Fedora ###
 
-HCC compiler has only been tested on Fedora 23.  The same instructions would probably work on other versions of Fedora.
+HCC compiler has been tested on Fedora 23 but currently it has to be built from [source](#building-hcc-from-source).  
 
-HCC has a dependency on libc++; however, the current libc++ package from Fedora has an unmet dependency on libc++abi, which is unavailable in Fedora.  Users will have to install libc++ and libc++abi from source.
+### Building HCC from Source ###
 
-It is recommended to install the `release_36` release of libc++ and libc++abi and here are the instructions:
+First, install the build dependencies:
 
 ```
-git clone --branch release_36 https://github.com/llvm-mirror/llvm.git llvm
-git clone --branch release_36 https://github.com/llvm-mirror/libcxx.git llvm/projects/libcxx
-git clone --branch release_36 https://github.com/llvm-mirror/libcxxabi.git llvm/projects/libcxxabi
-mkdir -p llvm/build
-cd llvm/build
-cmake -DCMAKE_BUILD_TYPE=Release ..
-make
-cd projects/libcxx; make install
-cd ../libcxxabi; make install
+# Ubuntu 16.04
+sudo apt-get install git cmake make g++  g++-multilib gcc-multilib python findutils libelf1 libpci3 file rocm-device-libs debianutils
 ```
-Add the libc++ and libc++abi installation path to the library search paths 
 
-(i.e. `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib` ) 
+```
+# Fedora 23
+sudo dnf install git cmake make gcc-c++ python findutils elfutils-libelf pciutils-libs file rocm-device-libs pth rpm-build 
 
-
-After installing libc++ and libc++abi, then follow the instructions from [ROCm](https://github.com/RadeonOpenCompute/ROCm) to install the rpm packages.
-
-
-### CentOS 7/RHEL 7.1 ###
-
-Support on CentOS and RHEL is currently experimental and developers using these distros will have to compile the HCC compiler from source (see next section).
+```
 
 
-### Install from Source ###
+Clone the HCC source tree:
 
-The build instruction could be found [here](https://github.com/RadeonOpenCompute/HCC-Native-GCN-ISA/wiki)
+```
+# automatically fetches all submodules
+git clone --recursive -b clang_tot_upgrade https://github.com/RadeonOpenCompute/hcc.git
+```
+
+Create a build directory and run `cmake` to configure the build:
+```
+mkdir build; cd build
+cmake ../hcc
+```
+
+Compile HCC:
+```
+make -j
+```
+
+Run the unit tests:
+```
+make test
+```
+
+Create an installer package (DEB or RPM file)
+```
+make package
+```
 
 ## How to use HCC ##
 
@@ -110,13 +115,14 @@ hcc `hcc-config --ldflags` saxpy.cpp.o -o saxpy
 
 #### Compiling for Different GPU Architectures ####
 
-The `--amdgpu-target=<GCN ISA Version>` option specifies the version of GCN ISA generated by the compiler.  The following table shows the different versions currently supported by HCC.  If no GCN ISA is specified, the HCC compiler generates the `AMD:AMDGPU:8:0:3` GCN ISA by default.
+The `--amdgpu-target=<GCN Version>` option specifies the version of GCN ISA generated by the compiler.  The following table shows the different versions currently supported by HCC.  If no GCN ISA is specified, the HCC compiler generates the `gfx803` GCN ISA by default.
+Note that older version of HCC only support the long form of the GCN version strings with the prefix "AMD::AMDGPU:".  The long form is being deprecated in newer versions of HCC in favor of the more compact form.
 
-| GCN ISA Version | GPU/APU Family | Examples of Radeon GPU |
-| --- | --- | --- |
-| AMD:AMDGPU:7:0:1 | GFX7 | FirePro W8100, FirePro W9100, Radeon R9 290, Radeon R9 390 |
-| AMD:AMDGPU:8:0:1 | Carrizo APU | FX-8800P | 
-| ***AMD:AMDGPU:8:0:3 (Default)*** | GFX8 | R9 Fury, R9 Fury X, R9 Nano, FirePro S9300 x2, Radeon RX 480, Radeon RX 470, Radeon RX 460 |
+|GCN Version | GCN ISA Version (Deprecated) | GPU/APU Family | Examples of Radeon GPU |
+|---| --- | --- | --- |
+| gfx701 | AMD:AMDGPU:7:0:1 | GFX7 | FirePro W8100, FirePro W9100, Radeon R9 290, Radeon R9 390 |
+| gfx801 | AMD:AMDGPU:8:0:1 | Carrizo APU | FX-8800P | 
+| ***gfx803 (Default)*** | AMD:AMDGPU:8:0:3 | GFX8 | R9 Fury, R9 Fury X, R9 Nano, FirePro S9300 x2, Radeon RX 480, Radeon RX 470, Radeon RX 460 |
 
 
 ****
