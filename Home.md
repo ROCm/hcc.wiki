@@ -55,6 +55,11 @@ HCC compiler has been tested on Fedora 23 but currently it has to be built from 
 First, install the build dependencies:
 
 ```
+# Ubuntu 14.04
+sudo apt-get install git cmake make g++  g++-multilib gcc-multilib libc++-dev libc++1 libc++abi-dev libc++abi1 python findutils libelf1 libpci3 file rocm-device-libs debianutils 
+```
+
+```
 # Ubuntu 16.04
 sudo apt-get install git cmake make g++  g++-multilib gcc-multilib python findutils libelf1 libpci3 file rocm-device-libs debianutils
 ```
