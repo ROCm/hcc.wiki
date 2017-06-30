@@ -125,7 +125,7 @@ By default, HCC would auto-detect all the GPUs available it's running on and set
 There exists an environment variable `HCC_AMDGPU_TARGET` to override the default GPU architecture globally for HCC; however, the usage of this environment variable is NOT recommended as it is unsupported and it will be deprecated in a future release.
 
 |GCN Version | GPU/APU Family | Examples of Radeon GPU |
-|---| --- | --- | --- |
+|---| --- | --- |
 | gfx701 | GFX7 | FirePro W8100, FirePro W9100, Radeon R9 290, Radeon R9 390 |
 | gfx801 | Carrizo APU | FX-8800P | 
 | gfx803 | GFX8 | R9 Fury, R9 Fury X, R9 Nano, FirePro S9300 x2, Radeon RX 480, Radeon RX 470, Radeon RX 460 |
