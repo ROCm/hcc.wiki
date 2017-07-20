@@ -71,7 +71,7 @@ sudo dnf install git cmake make gcc-c++ python findutils elfutils-libelf pciutil
 
 ```
 # CentOS 7
-sudo dnf install git cmake3 make gcc-c++ python findutils elfutils-libelf pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx-devel hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
+sudo yum install git cmake3 make gcc-c++ python findutils elfutils-libelf pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx-devel hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
 ```
 Clone the HCC source tree:
 
