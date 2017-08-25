@@ -64,30 +64,41 @@ First, install the build dependencies:
 
 ```
 # Ubuntu 14.04
-sudo apt-get install git cmake make g++  g++-multilib gcc-multilib libc++-dev libc++1 libc++abi-dev libc++abi1 python findutils libelf1 libpci3 file debianutils libunwind8-dev hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkg-config rocm-utils
+sudo apt-get install git cmake make g++  g++-multilib gcc-multilib libc++-dev \
+libc++1 libc++abi-dev libc++abi1 python findutils libelf1 libpci3 file \
+debianutils libunwind8-dev hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev \
+pkg-config rocm-utils
 ```
 
 ```
 # Ubuntu 16.04
-sudo apt-get install git cmake make g++  g++-multilib gcc-multilib python findutils libelf1 libpci3 file debianutils libunwind-dev hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkg-config rocm-utils
+sudo apt-get install git cmake make g++  g++-multilib gcc-multilib python \
+findutils libelf1 libpci3 file debianutils libunwind-dev hsa-rocr-dev \
+hsa-ext-rocr-dev hsakmt-roct-dev pkg-config rocm-utils
 ```
 
 ```
 # Fedora 24
-sudo dnf install git cmake make gcc-c++ python findutils elfutils-libelf pciutils-libs file pth rpm-build libunwind-devel hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
+sudo dnf install git cmake make gcc-c++ python findutils elfutils-libelf \
+pciutils-libs file pth rpm-build libunwind-devel hsa-rocr-dev hsa-ext-rocr-dev \
+hsakmt-roct-dev pkgconfig rocm-utils
 ```
 
 ```
 # CentOS 7
-sudo yum install git cmake3 make gcc-c++ python findutils elfutils-libelf pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx-devel hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
+sudo yum install git cmake3 make gcc-c++ python findutils elfutils-libelf \
+pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx-devel \
+hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
 ```
 
 ```
 # openSUSE Leap 42.3
-sudo zypper install git cmake make gcc-c++ python python-xml findutils elfutils pciutils-devel file rpm-build libunwind-devel pkg-config libpth-devel
+sudo zypper install git cmake make gcc-c++ python python-xml findutils elfutils \
+pciutils-devel file rpm-build libunwind-devel pkg-config libpth-devel
 
 # install libc++ from OSB
-sudo zypper addrepo -f http://download.opensuse.org/repositories/devel:/tools:/compiler/openSUSE_Leap_42.3/ devel_tools_compiler
+sudo zypper addrepo \
+-f http://download.opensuse.org/repositories/devel:/tools:/compiler/openSUSE_Leap_42.3/ devel_tools_compiler
 sudo zypper update
 sudo zypper install libc++-devel
 ```
