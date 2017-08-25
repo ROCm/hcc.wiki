@@ -40,15 +40,23 @@ Install [ROCm](https://github.com/RadeonOpenCompute/ROCm) and make sure it works
 
 #### Ubuntu 14.04 ####
 
-Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
+Support for 14.04 has been deprecated.  
 
 #### Ubuntu 16.04 ####
 
-Ubuntu 16.04 is also supported but currently it has to be built from [source](#building-hcc-from-source).
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
 
-### Fedora ###
+### Fedora 24 ###
 
-HCC compiler has been tested on Fedora 23 but currently it has to be built from [source](#building-hcc-from-source).  
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
+
+### RHEL 7.4/CentOS 7 ###
+
+Currently, HCC support for RHEL 7.4 and CentOS 7 is experimental and the compiler has to be built from source.
+
+### openSUSE Leap 42.3 ###
+
+Currently, HCC support for openSUSE is experimental and the compiler has to be built from source.
 
 ### Building HCC from Source ###
 
@@ -65,7 +73,7 @@ sudo apt-get install git cmake make g++  g++-multilib gcc-multilib python findut
 ```
 
 ```
-# Fedora 23/24
+# Fedora 24
 sudo dnf install git cmake make gcc-c++ python findutils elfutils-libelf pciutils-libs file pth rpm-build libunwind-devel hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
 ```
 
@@ -73,6 +81,17 @@ sudo dnf install git cmake make gcc-c++ python findutils elfutils-libelf pciutil
 # CentOS 7
 sudo yum install git cmake3 make gcc-c++ python findutils elfutils-libelf pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx-devel hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
 ```
+
+```
+# openSUSE Leap 42.3
+sudo zypper install git cmake make gcc-c++ python python-xml findutils elfutils pciutils-devel file rpm-build libunwind-devel pkg-config libpth-devel
+
+# install libc++ from OSB
+sudo zypper addrepo -f http://download.opensuse.org/repositories/devel:/tools:/compiler/openSUSE_Leap_42.3/ devel_tools_compiler
+sudo zypper update
+sudo zypper install libc++-devel
+```
+
 Clone the HCC source tree:
 
 ```
