@@ -107,7 +107,8 @@ Clone the HCC source tree:
 
 ```
 # automatically fetches all submodules
-git clone --recursive -b clang_tot_upgrade https://github.com/RadeonOpenCompute/hcc.git
+git clone --recursive -b clang_tot_upgrade \
+https://github.com/RadeonOpenCompute/hcc.git
 ```
 
 Create a build directory and run `cmake` to configure the build:
