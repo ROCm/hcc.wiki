@@ -8,7 +8,11 @@
 
     * [Ubuntu](https://github.com/RadeonOpenCompute/hcc/wiki#ubuntu)
 
-    * [Fedora](https://github.com/RadeonOpenCompute/hcc/wiki#fedora)
+    * [Fedora](https://github.com/RadeonOpenCompute/hcc/wiki#fedora-24)
+
+    * [RHEL/CentOS](https://github.com/RadeonOpenCompute/hcc/wiki#rhel-74centos-7)
+
+    * [openSUSE Leap](https://github.com/RadeonOpenCompute/hcc/wiki#opensuse-leap-423)
 
     * [Building HCC From Source](https://github.com/RadeonOpenCompute/hcc/wiki#building-hcc-from-source)
 
