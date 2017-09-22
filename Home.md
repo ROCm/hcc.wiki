@@ -52,83 +52,8 @@ Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setu
 
 ### RHEL 7.4/CentOS 7 ###
 
-Currently, HCC support for RHEL 7.4 and CentOS 7 is experimental and the compiler has to be built from source.
-
-#### Updating OS and installing kernel headers ####
-The CentOS/RHEL version must be updated to the latest kernel version for the installation of the drivers to succeed. Make sure the system is at the latest version by executing the following commands:
-```
-sudo yum update
-sudo reboot
-```
-After the system update, install the latest kernel headers:
-```
-sudo yum install kernel-headers
-```
-#### Installing DKMS support ####
-The DKMS driver requires several components so it properly builds the modules on the system. Install the following:
-```
-sudo yum install epel-release
-sudo yum install  kernel-devel-uname-r = 'uname -r'
-```
-#### Configuring the ROCm repository server ####
-To  configure a system to use the CentOS/RHEL ROCm rpm repository create the file /etc/yum.repos.d/rocm.repo with the following contents:
-```
-[remote]
-
-name=ROCm Repo
-baseurl=http://compute-artifactory.amd.com/artifactory/list/rocm-release-1.6-CentOS-rpm/
-enabled=1
-gpgcheck=0
-```
-Then, execute the following command:
-```
-sudo yum clean all
-```
-#### Installing the drivers ####
-The drivers are built and installed using the amdgpu-pro-dkms packages, that will build the amdgpu and amdkfd kernel modules that are compatible with the system and add them to the system's kernel objects. Installing the drivers is done by simply installing the amdgpu-pro-dkms package using the yum command line:
-```
-sudo yum install amdgpu-pro-dkms
-```
-This command will install the amdgpu-pro-core package as a dependency, build the drivers and add them to the system's kernel object driver database.
-#### Installing ROCm packages ####
-The ROCm packages, including firmware, are installed using the standard install command for rocm:
-```
-sudo yum install rocm
-```
-#### Installing C++ and C++ ABI packages to support HCC ####
-The HCC compiler requires specific C++ headers and binaries to be able to run. These binaries are not available on the CentOS/RHEL repositories, so they must be installed using release builds following these instructions:
-1) Install Subversion, Clang and llvm-devel
-```
-sudo yum install svn clang llvm-devel cmake3
-```
-2) Build libcxx without libcxxabi
-```
-svn co http://llvm.org/svn/llvm-project/libcxx/branches/release_50/ libcxx
-cd libcxx
-mkdir build; cd build
-# Specifying CMAKE_BUILD_TYPE to Release shall generate performance optimized code.
-cmake3 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ ..
-sudo make install
-cd ..; rm tmp -rf; cd ..
-```
-3) Build libcxxabi with libc++
-```
-svn co http://llvm.org/svn/llvm-project/libcxxabi/branches/release_50/ libcxxabi
-cd libcxxabi
-mkdir build; cd build
-cmake3 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLIBCXXABI_LIBCXX_INCLUDES=../../libcxx/include ..
-sudo make install
-cd ../..
-```
-4) Build libcxx with libcxxabi
-```
-cd libcxx
-mkdir build; cd build
-# This time, we want to compile libcxx with libcxxabi, so specify LIBCXX_CXX_ABI=libcxxabi and the path to libcxxabi headers LIBCXX_LIBCXXABI_INCLUDE_PATHS.
-cmake3 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLIBCXX_CXX_ABI=libcxxabi -DLIBCXX_CXX_ABI_INCLUDE_PATHS=../../libcxxabi/include ..
-sudo make install
-```
-These two packages are required for compiling and running HCC supported programs, including HIP programs.
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package for RHEL/CentOS.
+Currently, HCC support for RHEL 7.4 and CentOS 7 is experimental and the compiler has to be built from source. Note: CentOS 7 cmake is outdated, will need to use alternate cmake3.
 
 ### openSUSE Leap 42.3 ###
 
@@ -163,7 +88,7 @@ hsakmt-roct-dev pkgconfig rocm-utils
 ```
 # CentOS 7
 sudo yum install git cmake3 make gcc-c++ python findutils elfutils-libelf \
-pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx-devel \
+pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx libcxxabi \
 hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
 ```
 
