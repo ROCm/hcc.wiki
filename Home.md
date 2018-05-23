@@ -44,16 +44,20 @@ Support for 14.04 has been deprecated.
 
 #### Ubuntu 16.04 ####
 
-Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm-dkms or the rocm-dev meta-package.  
 
 ### Fedora 24 ###
 
-Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package.  
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm-dkms or the rocm-dev meta-package.  
 
 ### RHEL 7.4/CentOS 7 ###
 
-Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm apt repository and install the rocm or the rocm-dev meta-package for RHEL/CentOS.
-Currently, HCC support for RHEL 7.4 and CentOS 7 is experimental and the compiler has to be built from source. Note: CentOS 7 cmake is outdated, will need to use alternate cmake3.
+Follow the instruction [here](https://github.com/RadeonOpenCompute/ROCm) to setup the ROCm yum rpm repository and install the rocm-dkms meta-package for CentOS/RHEL 7 Support.
+
+Please follow steps to prepare [devtoolset-7 environment](https://github.com/RadeonOpenCompute/ROCm#install-and-setup-devtoolset-7) which is needed for compiling HCC from source. This environment only requires to be installed once, but must enter the environment before compiling using command:
+`scl enable devtoolset-7 bash`
+
+Note: CentOS7 cmake is outdated, will need to use alternate `cmake3`.
 
 ### openSUSE Leap 42.3 ###
 
@@ -88,8 +92,8 @@ hsakmt-roct-dev pkgconfig rocm-utils
 ```
 # CentOS 7
 sudo yum install git cmake3 make gcc-c++ python findutils elfutils-libelf \
-pciutils-libs file pth rpm-build libunwind-devel redhat-lsb-core libcxx libcxxabi \
-hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev pkgconfig rocm-utils
+pciutils-libs file pth rpm-build redhat-lsb-core pkgconfig \
+hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev rocm-utils
 ```
 
 ```
