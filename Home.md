@@ -91,7 +91,7 @@ hsakmt-roct-dev pkgconfig rocm-utils
 
 ```
 # CentOS 7
-sudo yum install git cmake3 make gcc-c++ python findutils elfutils-libelf \
+sudo yum install git cmake3 make gcc-c++ devtoolset-7-gcc-c++ python findutils elfutils-libelf \
 pciutils-libs file pth rpm-build redhat-lsb-core pkgconfig \
 hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev rocm-utils
 ```
