@@ -16,9 +16,6 @@ Microsoft C++ AMP is a C++ accelerator API with support for GPU offload. This mo
 ### [C++ Parallel STL](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2014/n3960.pdf) ###
 HCC provides an initial implementation of the parallel algorithms described in the ISO C++ Extensions for Parallelism, which enables parallel acceleration for certain STL algorithms.
 
-### OpenMP ###
-HCC supports [OpenMP 3.1](http://www.openmp.org/wp-content/uploads/OpenMP3.1.pdf) on CPU. The support for [OpenMP 4.x](http://www.openmp.org/wp-content/uploads/openmp-4.5.pdf) accelerator offloading is currently in development.
-
 ## Platform Requirements ##
 
 Accelerated applications could be run on Radeon discrete GPUs from the Fiji family (AMD R9 Nano, R9 Fury, R9 Fury X, FirePro S9300 x2, Polaris 10, Polaris 11) paired with an Intel Haswell CPU or newer.  HCC would work with AMD HSA APUs (Kaveri, Carrizo); however, they are not our main support platform and some of the more advanced compute capabilities may not be available on the APUs.   
