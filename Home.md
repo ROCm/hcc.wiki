@@ -166,7 +166,6 @@ There exists an environment variable `HCC_AMDGPU_TARGET` to override the default
 |GCN Version | GPU/APU Family | Examples of Radeon GPU |
 |---| --- | --- |
 | gfx701 | GFX7 | FirePro W8100, FirePro W9100, Radeon R9 290, Radeon R9 390 |
-| gfx801 | Carrizo APU | FX-8800P | 
 | gfx803 | GFX8 | R9 Fury, R9 Fury X, R9 Nano, FirePro S9300 x2, Radeon RX 480, Radeon RX 470, Radeon RX 460 |
 | gfx900 | GFX9 | Vega10 |
 
