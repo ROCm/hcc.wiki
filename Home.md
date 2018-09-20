@@ -143,14 +143,14 @@ To compile and link in a single step:
 ```
 # Assume HCC is installed and added to PATH
 # Notice the the hcc-config command is between two backticks 
-hcc `hcc-config --cxxflags --ldflags` saxpy.cpp -o saxpy
+hcc -hc saxpy.cpp -o saxpy
 ```
 To build with separate compile and link steps:
 ```
 # Assume HCC is installed and added to PATH
 # Notice the the hcc-config command is between two backticks 
-hcc `hcc-config --cxxflags` saxpy.cpp -c -o saxpy.cpp.o
-hcc `hcc-config --ldflags` saxpy.cpp.o -o saxpy
+hcc -hc saxpy.cpp -c -o saxpy.cpp.o
+hcc -hc saxpy.cpp.o -o saxpy
 ```
 
 #### Compiling for Different GPU Architectures ####
