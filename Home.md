@@ -152,6 +152,14 @@ By default, HCC would auto-detect all the GPUs available to run on and set the c
 | gfx803 | GFX8 | R9 Fury, R9 Fury X, R9 Nano, FirePro S9300 x2, Radeon RX 480, Radeon RX 470, Radeon RX 460 |
 | gfx900 | GFX9 | Radeon RX Vega64, Radeon RX Vega56, Radeon RX Vega Frontier Edition |
 
+#### Required AMDGPU Attributes ####
+
+The flat work-group size is the number of work-items in the work-group size specified when the kernel is dispatched. It is the product of the sizes of the x, y, and z dimension of the work-group.
+
+HCC supports the `__attribute__((amdgpu_flat_work_group_size(<min>, <max>)))` attribute for the AMDGPU target. This attribute may be attached to a kernel function definition and is an optimization hint. Currently the default behaviour is (`128,256`).
+
+If you plan to use a work-group size more than 256, use this attribute to specify a new flat work-group size. For example, if your dimensions are 512, 1, 1 for x, y, z respectively, use the attribute as `__attribute__((amdgpu_flat_work_group_size(512)))` to specify a new maximum flat work-group size.
+
 ****
 
 ## API documentation ##
