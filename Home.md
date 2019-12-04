@@ -62,27 +62,30 @@ First, install the build dependencies:
 # Ubuntu 16.04 & 18.04
 sudo apt-get install coreutils git cmake make g++  g++-multilib gcc-multilib python \
 findutils libelf1 libpci3 file debianutils libunwind-dev pkg-config \
-hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev rocm-utils
+hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev rocm-utils libfile-basedir-perl \
+libfile-copy-recursive-perl libfile-listing-perl libfile-which-perl
 ```
 
 ```bash
 # Fedora 24
 sudo dnf install coreutils git cmake make gcc-c++ python findutils elfutils-libelf \
 pciutils-libs file pth rpm-build libunwind-devel hsa-rocr-dev hsa-ext-rocr-dev \
-hsakmt-roct-dev pkgconfig rocm-utils
+hsakmt-roct-dev pkgconfig rocm-utils 
 ```
 
 ```bash
 # CentOS 7
 sudo yum install coreutils git cmake3 make gcc-c++ devtoolset-7-gcc-c++ python findutils \
 elfutils-libelf pciutils-libs file pth rpm-build redhat-lsb-core pkgconfig \
-hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev rocm-utils
+hsa-rocr-dev hsa-ext-rocr-dev hsakmt-roct-dev rocm-utils libfile-basedir-perl \
+libfile-copy-recursive-perl libfile-listing-perl libfile-which-perl
 ```
 
 ```bash
 # openSUSE Leap 42.3
 sudo zypper install coreutils git cmake make gcc-c++ python python-xml findutils elfutils \
-pciutils-devel file rpm-build libunwind-devel pkg-config libpth-devel
+pciutils-devel file rpm-build libunwind-devel pkg-config libpth-devel libfile-basedir-perl \
+libfile-copy-recursive-perl libfile-listing-perl libfile-which-perl
 
 # install libc++ from OSB
 sudo zypper addrepo \
